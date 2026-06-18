@@ -1,0 +1,321 @@
+/* 
+ * Pinball Workbench - Custom Styling
+ * Theme: White and Black Minimalist Light Theme
+ * Typography: 12pt Times New Roman
+ */
+
+:root {
+  --bg-dark: #ffffff;         /* White background */
+  --bg-panel: #f8f9fa;        /* Light gray panels */
+  --bg-input: #cbd5e0;        /* Gray for sliders/inputs */
+  --red-accent: #000000;      /* Minimalist Black accent */
+  --red-hover: #4a5568;       /* Dark gray on hover */
+  --red-border: #000000;      /* Solid black borders */
+  --text-white: #1a202c;      /* Dark text for page */
+  --text-gray: #4a5568;       /* Medium gray text */
+  --border-gray: #718096;     /* Darker gray borders */
+}
+
+/* Base font setup */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Times New Roman", Times, serif !important;
+  font-size: 12pt !important;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-white);
+  line-height: 1.5;
+}
+
+/* Page Layout */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 15px;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+/* Header Section */
+.app-header {
+  border-bottom: 2px solid var(--red-accent);
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-title {
+  color: var(--red-accent);
+  font-weight: bold;
+}
+
+.app-controls-note {
+  color: var(--text-gray);
+  font-style: italic;
+}
+
+/* Main Split Dashboard */
+.main-layout {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+/* Left: Interactive Canvas */
+.canvas-section {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-gray);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.canvas-title-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: var(--text-gray);
+  border-bottom: 1px solid var(--border-gray);
+  padding-bottom: 5px;
+}
+
+.canvas-toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.canvas-el {
+  background-color: #fafafa;
+  border: 2px solid var(--red-border);
+  cursor: crosshair;
+}
+
+/* Right: Settings Sidebar */
+.sidebar-section {
+  flex: 1;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-gray);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 650px;
+  overflow-y: auto;
+}
+
+.section-title {
+  color: var(--red-accent);
+  font-weight: bold;
+  border-bottom: 1px solid var(--red-border);
+  padding-bottom: 3px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+/* Buttons and Controls */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.simple-btn {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-gray);
+  color: var(--text-white);
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.simple-btn:hover {
+  background-color: var(--red-accent);
+  color: white;
+  border-color: var(--red-accent);
+}
+
+.simple-btn-red {
+  background-color: var(--red-accent);
+  color: white;
+  border-color: var(--red-accent);
+  font-weight: bold;
+}
+
+.simple-btn-red:hover {
+  background-color: var(--red-hover);
+}
+
+/* Preset buttons strip */
+.preset-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.preset-btn {
+  flex: 1;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-gray);
+  color: var(--text-gray);
+  padding: 4px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.preset-btn.active {
+  background-color: var(--red-accent);
+  color: white;
+  border-color: var(--red-accent);
+  font-weight: bold;
+}
+
+/* Sliders */
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.slider-label {
+  width: 120px;
+  color: var(--text-gray);
+}
+
+.slider-input {
+  flex: 1;
+  margin: 0 10px;
+  accent-color: var(--red-accent);
+}
+
+.slider-readout {
+  width: 50px;
+  text-align: right;
+  color: var(--red-accent);
+  font-weight: bold;
+}
+
+/* Bottom Telemetry HUD */
+.hud-panel {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-gray);
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  flex: 2;
+}
+
+.telemetry-box {
+  border-left: 2px solid var(--red-accent);
+  padding-left: 8px;
+}
+
+.telemetry-label {
+  color: var(--text-gray);
+  display: block;
+}
+
+.telemetry-val {
+  font-weight: bold;
+  color: var(--text-white);
+}
+
+/* Console logs */
+.logs-section {
+  flex: 3;
+}
+
+.console-box {
+  background-color: #ffffff;
+  border: 1px solid var(--border-gray);
+  height: 80px;
+  padding: 6px;
+  overflow-y: auto;
+  font-family: monospace !important;
+}
+
+.console-line {
+  font-family: monospace !important;
+  color: var(--text-gray);
+  margin-bottom: 2px;
+}
+
+/* Academic Guide (Embedded Page Resources) */
+.academic-tabs {
+  display: flex;
+  border-bottom: 2px solid var(--red-accent);
+  margin-bottom: 10px;
+}
+
+.academic-tab-btn {
+  background: none;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  color: var(--text-gray);
+}
+
+.academic-tab-btn.active {
+  color: var(--red-accent);
+  font-weight: bold;
+  border-bottom: 3px solid var(--red-accent);
+}
+
+.academic-content-box {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-gray);
+  padding: 15px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.qa-card {
+  margin-bottom: 15px;
+  border-bottom: 1px dashed var(--border-gray);
+  padding-bottom: 10px;
+}
+
+.qa-question {
+  font-weight: bold;
+  color: var(--red-accent);
+  margin-bottom: 4px;
+}
+
+.qa-answer {
+  color: var(--text-white);
+  padding-left: 10px;
+  border-left: 2px solid var(--border-gray);
+}
+
+/* Badges and Guides */
+.badge {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-gray);
+  color: var(--red-accent);
+  padding: 1px 4px;
+  font-weight: bold;
+}
